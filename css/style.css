@@ -23,9 +23,10 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255,255,255,0.05);
     border-radius: 12px;
-    padding: 10px 20px;
+    padding: 10px 20px 12px 20px; /* Скорректировали паддинг */
     margin-top: 10px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    align-items: flex-end !important; /* ЖЕСТКО ВЫРАВНИВАЕМ ПО НИЗУ */
 }
 
 .header-content { position: relative; z-index: 2; }
@@ -82,7 +83,37 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 }
 
 /* Анимация логотипа */
-.logo-link { display: flex; align-items: center; text-decoration: none !important; }
+.logo-link { 
+    display: flex; 
+    align-items: flex-end; /* Низ логотипа тоже по базовой линии */
+    text-decoration: none !important; 
+    margin-bottom: -2px; /* Легкий визуальный тюнинг */
+}
+
+.nav-link-custom { 
+    color: #cfd8dc !important; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    font-size: 0.85rem; 
+    letter-spacing: 0.5px; 
+    padding: 8px 16px 4px 16px !important; /* Чуть уменьшили нижний паддинг */
+    transition: color 0.3s;
+    position: relative;
+}
+
+.btn-header-call {
+    background: linear-gradient(135deg, #FF6B00 0%, #FF8C33 100%);
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    margin-left: 1.5rem;
+    margin-bottom: -2px; /* Выравниваем кнопку по той же линии */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+    white-space: nowrap;
+}
 .logo-icon-wrapper { position: relative; width: 55px; height: 55px; display: flex; justify-content: center; align-items: center; margin-right: 12px; }
 .logo-lens { position: absolute; width: 46px; height: 46px; border: 3px solid #FF6B00; border-radius: 50%; background: rgba(255, 107, 0, 0.1); z-index: 1; animation: glowPulse 2s infinite alternate; }
 .logo-lens::before { content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0%, transparent 60%, #FF6B00 100%); animation: radarSweep 3s linear infinite; -webkit-mask-image: radial-gradient(circle, transparent 55%, black 56%); mask-image: radial-gradient(circle, transparent 55%, black 56%); z-index: -1; }
@@ -98,7 +129,19 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 @keyframes engineVibe { 0% { transform: translate(0, 0); } 25% { transform: translate(1px, -1px); } 50% { transform: translate(-1px, 1px); } 75% { transform: translate(1px, 1px); } 100% { transform: translate(0, 0); } }
 
 /* ================= ОСНОВНОЙ КОНТЕНТ ================= */
-.filter-card { border: none; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-top: -40px; position: relative; z-index: 5; background: #fff; }
+.filter-card { 
+    border: none; 
+    border-radius: 14px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+    margin-top: -40px; 
+    margin-bottom: 60px; /* ДОБАВИЛИ ОТСТУП СНИЗУ, чтобы поиск не прилипал */
+    position: relative; 
+    z-index: 5; 
+    background: #fff; 
+}
+#recentSection {
+    margin-top: 40px !important; /* Отодвигаем блок с историей */
+}
 .filter-label { font-size: 0.75rem; font-weight: 800; color: #78909c; text-transform: uppercase; margin-bottom: 6px; display: block; letter-spacing: 0.5px; }
 
 select.form-control { padding-right: 35px !important; background-position: right 12px center !important; appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; }
